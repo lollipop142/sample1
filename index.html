@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LEVELS IT – For all your I.T. needs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LEVELS IT keeps your business secure, connected and supported — from antivirus and cybersecurity to internet, cloud and business phone solutions." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+
+    :root{
+      --primary:#086aa6;
+      --primary-soft:#0f89cf;
+      --accent:#c7a54a;
+      --dark:#141b23;
+      --card-bg:#ffffff;
+      --border-soft:#dde3ee;
+      --radius-lg:18px;
+      --shadow-soft:0 18px 40px rgba(10,27,51,.12);
+      --bg-light:#f7fbff;
+      --bg-alt:#f2f4f8;
+      --heading-grad-start:#0f89cf;
+      --heading-grad-end:#fb3cff;
+    }
+
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:#e5e7f5;
+      background:#050816;
+      line-height:1.6;
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    /* HEADER / NAV */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(5,8,22,.25);          /* more transparent */
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(30,64,175,.4);
+    }
+    .nav-container{
+      max-width:1120px;margin:0 auto;
+      padding:12px 24px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:20px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo-img{
+      height:52px;
+      width:52px;
+      display:block;
+    }
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .logo-title{
+      font-weight:600;
+      letter-spacing:.18em;
+      font-size:14px;
+      color:#f9fafb;
+      text-transform:uppercase;
+    }
+    .logo-tagline{
+      font-size:11px;
+      color:#9ca3af;
+    }
+
+    nav ul{
+      display:flex;align-items:center;gap:22px;
+      list-style:none;font-size:14px;
+    }
+    nav a{
+      color:#cbd5f5;font-weight:500;position:relative;padding-bottom:4px;
+      transition:color .18s ease;
+    }
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+      background:linear-gradient(90deg,#0f89cf,#fb3cff);
+      transition:width .2s ease;
+    }
+    nav a:hover{
+      color:#fff;
+    }
+    nav a:hover::after{width:100%}
+
+    .btn-nav{
+      padding:8px 18px;border-radius:999px;
+      background:linear-gradient(135deg,#0f89cf,#fb3cff);
+      color:#fff;
+      font-size:13px;font-weight:600;
+      box-shadow:0 8px 22px rgba(129,140,248,.55);
+      transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+      white-space:nowrap;
+    }
+    .btn-nav:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(129,140,248,.75);
+      filter:brightness(1.1);
+    }
+
+    /* =============== CYBER HERO (FIRST PAGE) =============== */
+
+    .cyber-hero{
+      max-width:1120px;
+      margin:40px auto 60px;
+      padding:60px 24px 80px;
+      min-height:80vh;
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      align-items:center;
+      gap:40px;
+      border-radius:32px;
+      background:
+        radial-gradient(circle at top left, #1d2b64 0%, transparent 50%),
+        radial-gradient(circle at bottom right, #ff00cc33 0%, transparent 55%),
+        radial-gradient(circle at center, #020617 0%, #020617 55%, #020617 100%);
+      box-shadow:0 40px 120px rgba(0,0,0,.85);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cyber-hero::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(circle at 0% 0%,rgba(56,189,248,.35),transparent 55%),
+        radial-gradient(circle at 100% 100%,rgba(244,63,94,.35),transparent 55%);
+      opacity:.25;
+      pointer-events:none;
+    }
+
+    .cyber-content{
+      position:relative;
+      z-index:1;
+    }
+
+    .cyber-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:4px 12px 4px 4px;
+      border-radius:999px;
+      background:rgba(15,23,42,.9);
+      border:1px solid rgba(129,140,248,.6);
+      font-size:11px;
+      color:#e5e7eb;
+      margin-bottom:18px;
+    }
+    .cyber-badge-pill{
+      padding:4px 10px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#0f89cf,#fb3cff);
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      color:#fff;
+    }
+
+    .cyber-content h1{
+      font-size:clamp(36px,5vw,52px);
+      font-weight:700;
+      line-height:1.1;
+      color:#fff; /* base white for "Your security," */
+    }
+
+    .cyber-highlight{
+      background:linear-gradient(90deg,var(--heading-grad-start),var(--heading-grad-end));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .cyber-content p{
+      margin-top:18px;
+      font-size:15px;
+      max-width:480px;
+      color:#d1d5db;
+    }
+
+    .cyber-btn{
+      margin-top:28px;
+      padding:12px 26px;
+      background:linear-gradient(90deg,#0f89cf,#fb3cff);
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      color:#fff;
+      box-shadow:0 0 24px rgba(168,85,247,.7);
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      font-size:14px;
+    }
+    .cyber-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 32px rgba(216,180,254,.9);
+      filter:brightness(1.05);
+    }
+
+    .cyber-footnote{
+      margin-top:14px;
+      font-size:11px;
+      color:#9ca3af;
+    }
+
+    /* Right visual */
+
+    .cyber-visual{
+      position:relative;
+      z-index:1;
+      width:100%;
+      height:360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .cyber-ring{
+      position:absolute;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      border:2px solid rgba(148,163,184,.45);
+      box-shadow:0 0 40px rgba(59,130,246,.4);
+    }
+
+    .cyber-ring.glow{
+      width:310px;
+      height:310px;
+      border:1px dashed rgba(244,114,182,.6);
+    }
+
+    .cyber-center-card{
+      position:absolute;
+      width:190px;
+      padding:16px 14px 14px;
+      border-radius:22px;
+      background:radial-gradient(circle at top,rgba(59,130,246,.65),rgba(15,23,42,1));
+      border:1px solid rgba(148,163,184,.7);
+      text-align:center;
+      color:#e5edff;
+      box-shadow:0 20px 50px rgba(15,23,42,.9);
+    }
+    .cyber-center-card span{
+      display:block;
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.8;
+      margin-bottom:4px;
+    }
+    .cyber-center-card strong{
+      display:block;
+      font-size:18px;
+    }
+    .cyber-center-sub{
+      font-size:11px;
+      margin-top:6px;
+      opacity:.9;
+    }
+
+    /* SECTIONS BASE */
+    section{padding:0 24px 64px}
+    .section-inner{max-width:1120px;margin:0 auto}
+    .section-header{
+      margin-bottom:24px;display:flex;
+      justify-content:space-between;align-items:flex-end;gap:16px;
+    }
+    .section-title{
+      font-size:24px;
+      font-weight:700;
+    }
+    .section-light{
+      background:#050816;
+    }
+    .section-alt{
+      background:#020617;
+    }
+
+    .section-inner p,
+    .section-inner li,
+    .card-text,
+    .product-lead,
+    .product-list,
+    .product-note,
+    .product-side-text,
+    .contact-row,
+    form label,
+    input,textarea{
+      color:#e5e7f5;
+    }
+
+    /* SERVICES CARDS */
+    .cards-grid{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+    }
+    .card{
+      background:radial-gradient(circle at top left,#1e293b,#020617);
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.35);
+      box-shadow:0 18px 40px rgba(15,23,42,.7);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(96,165,250,.8);
+      box-shadow:0 26px 60px rgba(15,23,42,.95);
+    }
+    .card-image{
+      width:100%;
+      height:160px;
+      overflow:hidden;
+    }
+    .card-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.04);
+      transition:transform .22s ease, filter .22s ease;
+      filter:saturate(1.1);
+    }
+    .card:hover .card-image img{
+      transform:scale(1.09);
+      filter:saturate(1.25);
+    }
+    .card-body{
+      padding:16px 16px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .card-title{
+      font-weight:600;
+      font-size:14px;
+    }
+    .card-text{font-size:12px;}
+    .card-tag{margin-top:4px;font-size:11px;color:#9ca3af}
+
+    /* PRODUCT & ABOUT LAYOUT */
+    .product-layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:26px;align-items:stretch;
+    }
+    .product-main{
+      background:radial-gradient(circle at top left,#111827,#020617);
+      border-radius:var(--radius-lg);
+      padding:22px 22px 20px;
+      border:1px solid rgba(148,163,184,.4);
+      box-shadow:0 20px 48px rgba(15,23,42,.9);
+    }
+    .product-pill{
+      font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+      color:#a5b4fc;margin-bottom:6px;
+    }
+    .product-heading{font-size:18px;font-weight:600;margin-bottom:10px;}
+    .product-lead{font-size:13px;margin-bottom:12px}
+    .product-list{
+      font-size:12px;padding-left:16px;margin-bottom:16px;
+    }
+    .product-list li{margin-bottom:4px;}
+    .product-meta{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;font-size:11px;color:#cbd5f5;
+      flex-wrap:wrap;
+    }
+
+    .product-side{
+      background:radial-gradient(circle at top,#111827,#020617);
+      color:#e5eeff;
+      border-radius:var(--radius-lg);
+      padding:20px 18px 18px;
+      position:relative;overflow:hidden;
+      box-shadow:0 22px 50px rgba(15,23,42,.95);
+      border:1px solid rgba(129,140,248,.6);
+    }
+    .product-side::before{
+      content:"";position:absolute;inset:-40%;
+      background:
+        radial-gradient(circle at 0% 0%,rgba(59,130,246,.4),transparent 60%),
+        radial-gradient(circle at 100% 100%,rgba(244,114,182,.4),transparent 60%);
+      opacity:.7;z-index:0;
+    }
+    .product-side-inner{position:relative;z-index:1}
+    .product-side-title{font-size:14px;font-weight:600;margin-bottom:6px}
+    .product-side-text{font-size:12px;margin-bottom:16px}
+    .product-note{font-size:11px;color:#c7d2fe;margin-top:4px}
+
+    /* TESTIMONIALS */
+    #testimonials{background:#020617;}
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px;
+    }
+    .testimonial-card{
+      background:#020617;
+      border-radius:var(--radius-lg);
+      padding:18px 18px 20px;
+      border:1px solid rgba(148,163,184,.5);
+      box-shadow:0 18px 46px rgba(15,23,42,.9);
+      font-size:13px;
+      color:#e5e7eb;
+      transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .testimonial-card:hover{
+      transform:translateY(-2px);
+      border-color:#60a5fa;
+      box-shadow:0 24px 60px rgba(15,23,42,.95);
+    }
+    .testimonial-name{
+      margin-top:10px;
+      font-weight:600;
+      font-size:13px;
+    }
+    .testimonial-role{
+      font-size:11px;
+      color:#9ca3af;
+    }
+
+    /* CONTACT */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:26px;align-items:start;
+    }
+    .contact-card{
+      background:#020617;border-radius:var(--radius-lg);
+      padding:20px 18px;
+      border:1px solid rgba(148,163,184,.5);
+      box-shadow:0 18px 46px rgba(15,23,42,.9);
+    }
+    .contact-row{
+      display:flex;gap:14px;align-items:flex-start;
+      font-size:13px;margin-bottom:10px;
+    }
+    .contact-label{
+      font-weight:600;min-width:70px;
+      font-size:12px;
+    }
+    form label{
+      display:block;font-size:12px;
+      font-weight:500;margin-bottom:4px;
+    }
+    input,textarea{
+      width:100%;border-radius:10px;
+      border:1px solid rgba(148,163,184,.7);
+      padding:9px 10px;font-family:inherit;font-size:13px;
+      outline:none;background:#020617;margin-bottom:10px;
+      transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    textarea{resize:vertical;min-height:90px}
+    input:focus,textarea:focus{
+      border-color:#60a5fa;
+      box-shadow:0 0 0 1px rgba(96,165,250,.4);
+      background:#020617;
+    }
+
+    footer{
+      padding:20px 20px 40px;
+      border-top:1px solid rgba(30,64,175,.5);
+      font-size:11px;color:#9ca3af;
+      text-align:center;background:#020617;
+    }
+
+    /* FLOATING HELP BUBBLE */
+    .help-bubble{
+      position:fixed;
+      right:18px;
+      bottom:82px;
+      background:#020617;
+      color:#f9fbff;
+      padding:10px 14px;
+      border-radius:999px;
+      box-shadow:0 18px 40px rgba(15,23,42,.95);
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      z-index:70;
+      border:1px solid rgba(129,140,248,.7);
+    }
+    .help-dot{
+      width:18px;height:18px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#0f89cf,#fb3cff);
+      display:flex;align-items:center;justify-content:center;
+      font-size:11px;
+    }
+
+    /* MOBILE STICKY CTA */
+    .mobile-cta-bar{
+      display:none;
+      position:fixed;
+      left:0;right:0;bottom:0;
+      padding:10px 16px;
+      background:rgba(3,7,18,.97);
+      color:#f4f7ff;
+      box-shadow:0 -10px 30px rgba(0,0,0,.9);
+      z-index:60;
+    }
+    .mobile-cta-inner{
+      max-width:1120px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-size:12px;
+    }
+    .mobile-cta-label{font-weight:500;}
+    .mobile-cta-label span{display:block;font-size:11px;opacity:.85;}
+    .mobile-cta-buttons{display:flex;gap:8px;}
+    .btn-mobile{
+      border-radius:999px;
+      padding:7px 12px;
+      border:none;
+      font-size:11px;
+      cursor:pointer;
+      font-weight:500;
+      white-space:nowrap;
+    }
+    .btn-mobile-primary{
+      background:linear-gradient(135deg,#0f89cf,#fb3cff);
+      color:#fff;
+    }
+    .btn-mobile-secondary{
+      background:#111827;
+      color:#e5e7eb;
+    }
+
+    /* === GLOBAL HEADING GRADIENT APPLIED === */
+    .section-title,
+    .card-title,
+    .cyber-highlight{
+      background:linear-gradient(90deg,var(--heading-grad-start),var(--heading-grad-end));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .cyber-hero,
+      .product-layout,
+      .contact-grid{
+        grid-template-columns:minmax(0,1fr);
+      }
+      .cyber-hero{
+        padding:40px 18px 70px;
+      }
+      .cyber-visual{
+        margin-top:32px;
+        height:320px;
+      }
+      nav ul{display:none}
+      .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .testimonials-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+      .mobile-cta-bar{
+        display:block;
+      }
+    }
+    @media(max-width:600px){
+      .cards-grid{grid-template-columns:minmax(0,1fr)}
+      .section-header{flex-direction:column;align-items:flex-start}
+      .testimonials-grid{
+        grid-template-columns:minmax(0,1fr);
+      }
+      .help-bubble{display:none;}
+      .cyber-hero{
+        margin-top:20px;
+        border-radius:22px;
+      }
+      .cyber-content{text-align:left;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <img src="logo.png" alt="LEVELS IT logo" class="logo-img">
+      <div class="logo-text">
+        <div class="logo-title">LEVELS IT</div>
+        <div class="logo-tagline">Secure • Connected • Supported</div>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#products">Antivirus</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="btn-nav">Get I.T. Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- DARK CYBER HERO -->
+  <section class="cyber-hero" aria-labelledby="hero-title">
+    <div class="cyber-content">
+      <div class="cyber-badge">
+        <span class="cyber-badge-pill">Since 2015</span>
+        Trusted cybersecurity &amp; managed I.T. for Australian businesses.
+      </div>
+
+      <h1 id="hero-title">
+        Your security,<br>
+        <span class="cyber-highlight">Our commitment.</span>
+      </h1>
+
+      <p>
+        LEVELS IT strengthens your business with secure, resilient and
+        always-on I.T. support — from cybersecurity and antivirus
+        to cloud, internet and modern phones.
+      </p>
+
+      <a href="#contact" class="cyber-btn">Learn more &amp; book a quick chat</a>
+
+      <p class="cyber-footnote">
+        No lock-in contracts • Australia-based support • Real people, no scripts.
+      </p>
+    </div>
+
+    <div class="cyber-visual" aria-hidden="true">
+      <div class="cyber-ring"></div>
+      <div class="cyber-ring glow"></div>
+
+      <div class="cyber-center-card">
+        <span>LEVELS IT</span>
+        <strong>Managed I.T.</strong>
+        <div class="cyber-center-sub">Security • Cloud • Phones</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-light">
+    <div class="section-inner">
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">What LEVELS IT Takes Care Of</h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Security -->
+        <article class="card">
+          <div class="card-image">
+            <img src="security.jpg" alt="Professional managing cybersecurity on laptop">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Security</h3>
+            <p class="card-text">
+              Managed protection that keeps hackers, malware and scams in the “nice try”
+              pile while you get on with your day.
+            </p>
+            <div class="card-tag">Webroot antivirus • Policy-driven security</div>
+          </div>
+        </article>
+
+        <!-- Managed IT -->
+        <article class="card">
+          <div class="card-image">
+            <img src="manage.jpg" alt="Engineer working in server room">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Managed &amp; Tailored I.T.</h3>
+            <p class="card-text">
+              Ongoing support and troubleshooting built around how your business
+              really works — not generic one-size-fits-all.
+            </p>
+            <div class="card-tag">MSP support • Servers • Devices</div>
+          </div>
+        </article>
+
+        <!-- Cloud & Internet -->
+        <article class="card">
+          <div class="card-image">
+            <img src="cloud.jpg" alt="Cloud and internet connectivity concept">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Cloud &amp; Internet</h3>
+            <p class="card-text">
+              Smart cloud tools, strong connectivity and smooth migrations that keep
+              your team productive — not waiting on loading bars.
+            </p>
+            <div class="card-tag">Cloud migrations • Internet solutions</div>
+          </div>
+        </article>
+
+        <!-- VoIP -->
+        <article class="card">
+          <div class="card-image">
+            <img src="voip.jpg" alt="Staff using modern VoIP business phones">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Business Phone (VoIP)</h3>
+            <p class="card-text">
+              Modern phone systems with clear calls, smart routing and features that make
+              your team sound aligned — wherever they are.
+            </p>
+            <div class="card-tag">VoIP • Virtual reception • Call flows</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTIVIRUS PRODUCT -->
+  <section id="products">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">LEVELS IT Webroot Antivirus</h2>
+        </div>
+      </div>
+
+      <div class="product-layout">
+        <div class="product-main">
+          <div class="product-pill">Managed antivirus plan</div>
+          <h3 class="product-heading">Full protection without confusing bundles.</h3>
+          <p class="product-lead">
+            Cybersecurity shouldn’t feel like reading a menu with a hundred
+            add-ons. LEVELS IT deploys and manages Webroot for you so every
+            protected device is watched, updated and ready.
+          </p>
+
+          <ul class="product-list">
+            <li>Real-time defence against viruses, ransomware and phishing attempts.</li>
+            <li>Automatic updates so protection stays current around the clock.</li>
+            <li>Cloud-based scanning that’s fast and light on system resources.</li>
+            <li>Coverage that can span PCs, laptops and servers in your environment.</li>
+            <li>No “basic vs premium” tricks — just one clear plan.</li>
+          </ul>
+
+          <div class="product-meta">
+            <span>From <strong>$9.95 per month</strong> for full access. Cancel whenever you need to.</span>
+            <a class="btn-nav" href="#contact" style="font-size:12px;padding:8px 18px;">Protect my devices</a>
+          </div>
+        </div>
+
+        <aside class="product-side">
+          <div class="product-side-inner">
+            <h4 class="product-side-title">How it works with LEVELS IT</h4>
+            <p class="product-side-text">
+              We handle the rollout, policy setup, monitoring and alerts.
+              You get monthly insight into what’s been blocked and how your
+              devices are tracking, without needing to touch the console.
+            </p>
+            <a class="btn-nav" style="font-size:12px;padding:9px 16px;box-shadow:none;" href="#contact">
+              Talk about antivirus &amp; security
+            </a>
+            <p class="product-note">
+              Already running another antivirus? We can review your current
+              setup and plan a smooth switch with minimal disruption.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">About LEVELS IT</h2>
+        </div>
+      </div>
+
+      <div class="product-layout">
+        <div class="product-main">
+          <h3 class="product-heading">Making I.T. feel less like chaos.</h3>
+          <p class="product-lead">
+            LEVELS IT exists for people who would rather focus on their
+            business than wrestle printers, servers or mystery error messages.
+          </p>
+          <ul class="product-list">
+            <li>Experience across small businesses and everyday users who just want things to work.</li>
+            <li>From integration and setup to those “why is it doing that?” moments — we step in.</li>
+            <li>A focus on simplifying I.T. so your systems run smoothly in the background.</li>
+            <li>A friendly, slightly cheeky approach — expert help without heavy jargon or drama.</li>
+          </ul>
+        </div>
+
+        <aside class="product-side">
+          <div class="product-side-inner">
+            <h4 class="product-side-title">Ctrl + Alt + Fix</h4>
+            <p class="product-side-text">
+              Whether it’s I.T., cloud, internet or business phones, LEVELS IT
+              acts as your one stop for all the boring but critical tech layers
+              that keep your team moving.
+            </p>
+            <p class="product-note">
+              One partner to call instead of juggling multiple vendors — so when
+              something breaks, you always know who to talk to.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Teams that trust LEVELS IT</h2>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <p>
+            “LEVELS IT rebuilt our network and has been quietly keeping everything running for years.
+            We barely think about I.T. now — which is exactly what we wanted.”
+          </p>
+          <div class="testimonial-name">Sarah J.</div>
+          <div class="testimonial-role">Practice Manager, Medical Clinic</div>
+        </article>
+
+        <article class="testimonial-card">
+          <p>
+            “Anytime we add staff or devices, Steven’s team handles it with zero fuss.
+            Their Webroot setup has stopped more than a few dodgy emails.”
+          </p>
+          <div class="testimonial-name">Mark T.</div>
+          <div class="testimonial-role">Director, Small Accounting Firm</div>
+        </article>
+
+        <article class="testimonial-card">
+          <p>
+            “Phones, internet, cloud, backup — it all goes through LEVELS IT now.
+            Having one partner for everything has saved us time and headaches.”
+          </p>
+          <div class="testimonial-name">Lisa R.</div>
+          <div class="testimonial-role">Owner, Design &amp; Print Studio</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Contact LEVELS IT</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-label">Call</div>
+            <div><a href="tel:+61283551619">02 8355 1619</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Email</div>
+            <div><a href="mailto:support@levelsit.com.au">support@levelsit.com.au</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Based in</div>
+            <div>Sydney, New South Wales, Australia</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Need help?</div>
+            <div>
+              Servers down, apps misbehaving or phones acting up — send the problem our way
+              and let us play tech hero.
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@company.com" />
+
+            <label for="message">How can we help?</label>
+            <textarea id="message" placeholder="Tell us a little about your I.T. issue or setup..."></textarea>
+
+            <button type="submit" class="btn-nav" style="margin-top:4px;width:100%;">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © LEVELS IT – All rights reserved. Website design concept prepared for Steven by Jeanette (demo only).
+</footer>
+
+<!-- FLOATING HELP BUBBLE -->
+<div class="help-bubble" onclick="location.href='#contact'">
+  <div class="help-dot">?</div>
+  <div>Need I.T. help?</div>
+</div>
+
+<!-- MOBILE CTA BAR -->
+<div class="mobile-cta-bar">
+  <div class="mobile-cta-inner">
+    <div class="mobile-cta-label">
+      Need I.T. help?
+      <span>Quick chat, no lock-in contracts.</span>
+    </div>
+    <div class="mobile-cta-buttons">
+      <button class="btn-mobile btn-mobile-primary" onclick="location.href='#contact'">Get I.T. help</button>
+      <button class="btn-mobile btn-mobile-secondary" onclick="location.href='#products'">View antivirus</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
